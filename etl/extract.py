@@ -57,7 +57,7 @@ def validate_lists(data: dict) -> bool:
         logging.error(f"❌ List length mismatch: {lengths}")
         return False
     logging.info(
-        f"✅ All lists validated — {list(lengths.values())[0]} records each")
+        f"✅ All lists validated — {list(lengths.values())[0]} records")
     return True
 
 
@@ -90,7 +90,7 @@ def extract(query: str = "laptop", total_pages: int = 10) -> pd.DataFrame | None
 
         soup = BeautifulSoup(driver.page_source, "html.parser")
         laptops = soup.find_all(
-            "div", class_="j5_b7 search-item-card-wrapper-gallery")
+            "div", class_="hg_b0 search-item-card-wrapper-gallery")
 
         if not laptops:
             logging.warning(
@@ -102,11 +102,11 @@ def extract(query: str = "laptop", total_pages: int = 10) -> pd.DataFrame | None
         for laptop in laptops:
 
             # Product name
-            name_tag = laptop.find("div", class_="lj_aj")
+            name_tag = laptop.find("div", class_="k7_ah")
             product_names.append(name_tag.text.strip() if name_tag else "N/A")
 
             # Product price
-            price_div = laptop.find("div", class_="lj_lf")
+            price_div = laptop.find("div", class_="k7_lw")
             product_prices.append(
                 float(re.sub(r'[^\d.]', '', ''.join(
                     s.get_text() for s in price_div.find_all('span'))))
@@ -122,23 +122,23 @@ def extract(query: str = "laptop", total_pages: int = 10) -> pd.DataFrame | None
             )
 
             # Discount info
-            disc_tag = laptop.find("span", class_="lj_l7")
+            disc_tag = laptop.find("span", class_="k7_lz")
             discount_infos.append(disc_tag.text.strip()
                                   if disc_tag else "Not discounted")
 
             # Extra discount
-            extra_tag = laptop.find("span", class_="nc_a4 nc_nf")
+            extra_tag = laptop.find("span", class_="nc_a9 nc_nf")
             extra_discounts.append(extra_tag.text.strip()
                                    if extra_tag else "No extra discount")
 
             # Shipping status
             ship_tag = laptop.find(
-                "span", class_="nc_a4 nc_nf", title="Free shipping")
+                "span", class_="nc_a9 nc_nf", title="Free shipping")
             shipping_statuses.append(
                 ship_tag.text.strip() if ship_tag else "No free shipping")
 
             # Total sold
-            sold_tag = laptop.find("span", class_="lj_j9")
+            sold_tag = laptop.find("span", class_="k7_km")
             total_sold_counts.append(
                 int(re.sub(r'[^\d]', '', sold_tag.text.strip())
                     ) if sold_tag else 0
