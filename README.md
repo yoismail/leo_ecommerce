@@ -14,15 +14,15 @@
 
 ## 🌟 Why I Built This Project
 
-I built the **AliExpress Laptop ETL Pipeline** to demonstrate how I approach real-world data engineering problems — not just scraping data, but designing a **reliable, modular, analytics-ready pipeline** from source to database.
+I built the **AliExpress Laptop ETL Pipeline** to demonstrate how I approach real-world data engineering problems. Not just scraping data, but designing a **reliable, modular, analytics-ready pipeline** from source to database.
 
 My goals were to build a pipeline that is:
 
-- **Reliable** — retry logic, explicit waits, and health checks before every run
-- **Reproducible** — clean separation of extract, transform, and load responsibilities
-- **Maintainable** — modular ETL components with consistent logging throughout
-- **Analytics-ready** — enriched data with discount metrics, price bands, and boolean flags
-- **Observable** — production-grade logging with timing, color, and rotating file output
+- **Reliable**: retry logic, explicit waits, and health checks before every run
+- **Reproducible**: clean separation of extract, transform, and load responsibilities
+- **Maintainable**: modular ETL components with consistent logging throughout
+- **Analytics-ready**: enriched data with discount metrics, price bands, and boolean flags
+- **Observable**: production-grade logging with timing, color, and rotating file output
 
 This project reflects how I think as a data engineer:
 **structured, intentional, and focused on long-term maintainability.**
@@ -35,7 +35,7 @@ This project reflects how I think as a data engineer:
 I built a real browser scraper that handles cookie banners, lazy loading, pagination, and bot detection avoidance across 60 pages of AliExpress listings.
 
 ### 🔹 End-to-End ETL Engineering
-A complete pipeline that scrapes, validates, transforms, and loads data into PostgreSQL — with each stage isolated and independently runnable.
+A complete pipeline that scrapes, validates, transforms, and loads data into PostgreSQL, with each stage isolated and independently runnable.
 
 ### 🔹 Data Cleaning and Feature Engineering
 I engineered business-friendly features including discount amounts, discount percentages, price bands, free shipping flags, top seller flags, and on-sale detection.
@@ -53,13 +53,13 @@ Each ETL stage is isolated, independently runnable, and orchestrated through a c
 ```
 AliExpress (Live)
       ↓
-  scraper.py        — health check + browser setup
+  scraper.py        :: health check + browser setup
       ↓
-  extract.py        — scrapes 60 pages, returns raw DataFrame
+  extract.py        :: scrapes 60 pages, returns raw DataFrame
       ↓
-  transform.py      — cleans, enriches, validates data quality
+  transform.py      :: cleans, enriches, validates data quality
       ↓
-  load.py           — deduplicates and appends to PostgreSQL
+  load.py           :: deduplicates and appends to PostgreSQL
       ↓
   PostgreSQL
   └── laptops table
@@ -71,10 +71,10 @@ AliExpress (Live)
 
 - Live web scraping with Selenium and BeautifulSoup
 - Multi-page pagination with retry logic and explicit waits
-- Bot detection avoidance — disables automation flags
+- Bot detection avoidance with disabled automation flags
 - Cookie banner auto-acceptance
-- Modular ETL pipeline — extract → transform → load
-- Feature engineering — discount amount, discount %, price band, boolean flags
+- Modular ETL pipeline: extract, transform, load
+- Feature engineering: discount amount, discount %, price band, boolean flags
 - Data quality validation before loading
 - Append-only loading with pre-insert deduplication
 - Production-grade logging with timing and color
@@ -87,24 +87,24 @@ AliExpress (Live)
 
 ```
 etl/
-├── scraper.py           — Selenium browser setup and health check
-├── extract.py           — Scrapes AliExpress and returns raw DataFrame
-├── transform.py         — Cleans, enriches, and validates data
-├── load.py              — Loads transformed data into PostgreSQL
-├── run_all.py           — Orchestrates the full pipeline
-├── wipe_all.py          — Wipes raw and/or transformed CSV files
-├── logger.py            — Production-grade logging system
-└── db_config.py         — Database connection configuration
+├── scraper.py           :: Selenium browser setup and health check
+├── extract.py           :: Scrapes AliExpress and returns raw DataFrame
+├── transform.py         :: Cleans, enriches, and validates data
+├── load.py              :: Loads transformed data into PostgreSQL
+├── run_all.py           :: Orchestrates the full pipeline
+├── wipe_all.py          :: Wipes raw and/or transformed CSV files
+├── logger.py            :: Production-grade logging system
+└── db_config.py         :: Database connection configuration
 
 sql/
-└── create_table.sql     — DDL for the laptops table
+└── create_table.sql     :: DDL for the laptops table
 
 data/ (generated)
-├── aliexpress_laptops.csv      — Raw scraped data
-└── transformed_laptops.csv     — Cleaned and enriched data
+├── aliexpress_laptops.csv      :: Raw scraped data
+└── transformed_laptops.csv     :: Cleaned and enriched data
 
 logs/
-└── pipeline.log         — Rotating log file
+└── pipeline.log         :: Rotating log file
 ```
 
 ---
@@ -121,7 +121,7 @@ logs/
 `transform.py` cleans prices, removes duplicates, fills missing values with the median, engineers new features, and runs data quality checks before passing the DataFrame downstream.
 
 ### 4️⃣ Load
-`load.py` deduplicates against existing rows and appends only new data to PostgreSQL — never wiping existing records.
+`load.py` deduplicates against existing rows and appends only new data to PostgreSQL. Existing records are never wiped.
 
 ### 5️⃣ Orchestrate
 `run_all.py` executes the full pipeline with structured logs, execution timings, and clean abort handling at every failure point.
@@ -150,9 +150,9 @@ logs/
 |---|---|
 | `discount_amount` | `was_price - product_price` in £ |
 | `discount_percentage` | % saved off original price |
-| `is_on_sale` | Boolean — was price exists and is higher |
-| `is_free_shipping` | Boolean — free shipping offered |
-| `is_top_seller` | Boolean — top selling badge present |
+| `is_on_sale` | Boolean. True when a was_price exists and is higher than product_price |
+| `is_free_shipping` | Boolean. True when free shipping is offered |
+| `is_top_seller` | Boolean. True when the top selling badge is present |
 | `price_band` | Budget / Mid-Range / Upper-Mid / Premium / Luxury |
 
 ---
@@ -229,13 +229,13 @@ python -m etl.wipe_all data         # delete entire data folder
 
 I engineered a production-grade logging system designed for ETL pipelines running across different environments.
 
-- **Cross-platform UTF-8 detection** — Windows Terminal, VS Code, PowerShell 7+, macOS/Linux
-- **Emoji-safe output** — stripped from console only when terminal cannot support them
-- **Dual-handler logging** — colorized console + rotating file handler
-- **Message-only colorization** — timestamps stay clean
-- **Section banners** — visually separate each ETL stage
-- **Execution timing** — `@timed` decorator logs how long each step takes
-- **SQLAlchemy noise suppression** — engine logs silenced for cleaner output
+- **Cross-platform UTF-8 detection**: Windows Terminal, VS Code, PowerShell 7+, macOS/Linux
+- **Emoji-safe output**: stripped from console only when terminal cannot support them
+- **Dual-handler logging**: colorized console + rotating file handler
+- **Message-only colorization**: timestamps stay clean
+- **Section banners**: visually separate each ETL stage
+- **Execution timing**: `@timed` decorator logs how long each step takes
+- **SQLAlchemy noise suppression**: engine logs silenced for cleaner output
 
 ---
 
